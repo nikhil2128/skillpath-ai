@@ -43,14 +43,16 @@ defmodule SkillpathAiWeb.DashboardLive do
         <div class="stat">
           <div class="stat-title">Skills rated</div>
           <div class="stat-value">{@skill_count}</div>
-          <div class="stat-desc">
+          <div class="stat-desc whitespace-normal">
             <.link navigate={~p"/skills"} class="link">Manage skills</.link>
           </div>
         </div>
         <div class="stat">
           <div class="stat-title">Active goals</div>
           <div class="stat-value">{length(@goals)}</div>
-          <div class="stat-desc"><.link navigate={~p"/goals"} class="link">Manage goals</.link></div>
+          <div class="stat-desc whitespace-normal">
+            <.link navigate={~p"/goals"} class="link">Manage goals</.link>
+          </div>
         </div>
       </section>
 

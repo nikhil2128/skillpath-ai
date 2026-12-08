@@ -56,7 +56,7 @@ defmodule SkillpathAiWeb.GapLive do
             <div class="stat-value text-primary">
               {@report.summary.satisfied}/{@report.summary.required}
             </div>
-            <div class="stat-desc">
+            <div class="stat-desc whitespace-normal">
               <progress
                 class="progress progress-primary w-full"
                 value={@report.summary.satisfied}
@@ -68,7 +68,7 @@ defmodule SkillpathAiWeb.GapLive do
           <div class="stat">
             <div class="stat-title">Skills to learn</div>
             <div class="stat-value">{@report.summary.gaps}</div>
-            <div class="stat-desc">
+            <div class="stat-desc whitespace-normal">
               incl. {@report.summary.prerequisite_gaps} prerequisite{if @report.summary.prerequisite_gaps ==
                                                                           1,
                                                                         do: "",
@@ -78,7 +78,7 @@ defmodule SkillpathAiWeb.GapLive do
           <div class="stat">
             <div class="stat-title">Total level gap</div>
             <div class="stat-value">{@report.summary.total_gap_levels}</div>
-            <div class="stat-desc">proficiency levels to gain</div>
+            <div class="stat-desc whitespace-normal">proficiency levels to gain</div>
           </div>
         </section>
 

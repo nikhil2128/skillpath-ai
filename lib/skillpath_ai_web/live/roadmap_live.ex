@@ -82,9 +82,9 @@ defmodule SkillpathAiWeb.RoadmapLive do
         <div class="stat">
           <div class="stat-title">Progress</div>
           <div class="stat-value text-primary">{@progress.percent}%</div>
-          <div class="stat-desc">
+          <div class="stat-desc whitespace-normal">
             <progress
-              class="progress progress-primary w-full"
+              class="progress progress-primary mb-1 block w-full"
               value={@progress.completed}
               max={@progress.total}
               aria-label="Roadmap progress"
@@ -95,7 +95,7 @@ defmodule SkillpathAiWeb.RoadmapLive do
         <div class="stat">
           <div class="stat-title">Remaining effort</div>
           <div class="stat-value">~{@progress.remaining_hours} h</div>
-          <div class="stat-desc">Estimate only, not based on your pace</div>
+          <div class="stat-desc whitespace-normal">Estimate only, not based on your pace</div>
         </div>
       </section>
 
