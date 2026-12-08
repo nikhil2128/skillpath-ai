@@ -43,6 +43,7 @@ defmodule SkillpathAiWeb.Layouts do
         <nav :if={@current_scope} aria-label="Main" class="hidden sm:block">
           <ul class="menu menu-horizontal gap-1 px-0">
             <li><.link navigate={~p"/dashboard"}>Dashboard</.link></li>
+            <li><.link navigate={~p"/skills"}>My Skills</.link></li>
           </ul>
         </nav>
       </div>
@@ -58,6 +59,7 @@ defmodule SkillpathAiWeb.Layouts do
             class="menu dropdown-content z-10 mt-2 w-52 rounded-box bg-base-100 p-2 shadow"
           >
             <li class="sm:hidden"><.link navigate={~p"/dashboard"}>Dashboard</.link></li>
+            <li class="sm:hidden"><.link navigate={~p"/skills"}>My Skills</.link></li>
             <li><.link navigate={~p"/users/settings"}>Settings</.link></li>
             <li><.link href={~p"/users/log-out"} method="delete">Log out</.link></li>
           </ul>

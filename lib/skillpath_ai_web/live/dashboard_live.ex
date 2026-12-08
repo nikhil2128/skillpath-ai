@@ -17,6 +17,7 @@ defmodule SkillpathAiWeb.DashboardLive do
           <p class="text-base-content/70">
             Add your skills and set a goal to see your gaps and roadmap.
           </p>
+          <.link navigate={~p"/skills"} class="btn btn-primary btn-sm">Add your skills</.link>
         </div>
       </div>
     </Layouts.app>

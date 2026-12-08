@@ -70,6 +70,13 @@ defmodule SkillpathAi.Analysis.GraphTest do
       assert Graph.parent(graph, 99) == nil
     end
 
+    test "path/2 lists names from the root down" do
+      graph = sample()
+      assert Graph.path(graph, 3) == ["JavaScript", "Node.js", "Next.js"]
+      assert Graph.path(graph, 1) == ["JavaScript"]
+      assert Graph.path(graph, 99) == []
+    end
+
     test "ancestors/2 are nearest first" do
       graph = sample()
       assert Graph.ancestors(graph, 3) == [2, 1]

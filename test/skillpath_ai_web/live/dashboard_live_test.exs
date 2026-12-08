@@ -15,5 +15,10 @@ defmodule SkillpathAiWeb.DashboardLiveTest do
       assert html =~ "Dashboard"
       assert has_element?(lv, "#dashboard-empty")
     end
+
+    test "renders a single account menu", %{conn: conn} do
+      {:ok, _lv, html} = live(conn, ~p"/dashboard")
+      assert length(Regex.scan(~r{href="/users/log-out"}, html)) == 1
+    end
   end
 end

@@ -88,6 +88,22 @@ defmodule SkillpathAi.Analysis.Graph do
   end
 
   @doc """
+  Names from the root down to the skill, e.g. `["JavaScript", "Node.js", "Next.js"]`.
+  Unknown ids return `[]`.
+  """
+  @spec path(t(), id()) :: [String.t()]
+  def path(%__MODULE__{skills: skills} = graph, id) do
+    case Map.fetch(skills, id) do
+      {:ok, skill} ->
+        ancestors = graph |> ancestors(id) |> Enum.reverse() |> Enum.map(&skills[&1].name)
+        ancestors ++ [skill.name]
+
+      :error ->
+        []
+    end
+  end
+
+  @doc """
   Ids of all transitive prerequisites of a skill, nearest first
   (parent, grandparent, ...). Unknown ids return `[]`.
   """

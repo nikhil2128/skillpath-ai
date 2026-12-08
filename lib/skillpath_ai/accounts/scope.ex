@@ -20,6 +20,8 @@ defmodule SkillpathAi.Accounts.Scope do
 
   defstruct user: nil
 
+  @type t :: %__MODULE__{user: SkillpathAi.Accounts.User.t() | nil}
+
   @doc """
   Creates a scope for the given user.
 
