@@ -234,7 +234,7 @@ Copy the block below once per decision.
 - **Choice:** reuse `Guard` through `SkillpathAiWeb.AuthRateLimit`, with per-IP and per-email limits (hashed identifiers) on password login, magic-link requests, registration and email change; the limit message is identical for known and unknown emails. `x-forwarded-for` (last entry) is trusted only when `TRUST_PROXY_HEADERS=true`. A `SecurityHeaders` plug sends a CSP with a per-request nonce for the one inline script; session cookie is `secure` in production.
 - **Why:** no new dependency and no account-enumeration signal; spoofed forwarded headers cannot bypass limits by default. Trade-offs: counters are per node (documented), the CSP allows inline styles because LiveView/DaisyUI need them, and the CSP has not been verified in a real browser yet (a report-only mode exists for that).
 - **Agent's role:** proposed and implemented; user approved proceeding with hardening.
-- **Commits:** to be filled in.
+- **Commits:** `4dba683` (carries the trailer but only the `Guard` move), `8789e4b` (the implementation itself; its message only names D16). A staging slip put the code in the second commit; history was left as is.
 - **Looking back:** to be filled in.
 
 ### D16. Release packaging: Docker release that migrates and imports the taxonomy
@@ -246,7 +246,7 @@ Copy the block below once per decision.
 - **Choice:** the generator's Dockerfile and release scripts, plus `skills.json` copied into the build (it is embedded at compile time) and `SkillpathAi.Release.migrate` now also runs the idempotent taxonomy import.
 - **Why:** standard, reviewed layout; a fresh deploy is usable after the migrate step. Trade-off: the Docker image build itself has not been run in this environment; only the prod compile and the release scripts were checked.
 - **Agent's role:** proposed and implemented.
-- **Commits:** to be filled in.
+- **Commits:** `8789e4b`
 - **Looking back:** to be filled in.
 
 ---
