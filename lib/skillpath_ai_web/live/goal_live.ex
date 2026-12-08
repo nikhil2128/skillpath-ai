@@ -31,6 +31,9 @@ defmodule SkillpathAiWeb.GoalLive do
           <.link navigate={~p"/goals/#{@goal.id}/roadmap"} class="btn btn-primary btn-sm">
             Roadmap
           </.link>
+          <.link navigate={~p"/goals/#{@goal.id}/assistant"} class="btn btn-ghost btn-sm">
+            Assistant
+          </.link>
           <button
             :if={@goal.status == :active}
             type="button"

@@ -90,7 +90,7 @@ Copy the block below once per decision.
 - **Choice:** ask the user before changing their profile.
 - **Why:** proficiency is the user's own assessment and drives the deterministic analysis, so it should only change by their choice. Trade-off: one extra prompt per completed step.
 - **Agent's role:** raised the question; user decided.
-- **Commits:** `2488ea7`
+- **Commits:** `98957bc`
 - **Looking back:** to be filled in.
 
 ### D4. Multiple active goals, each with its own roadmap and progress
@@ -102,7 +102,7 @@ Copy the block below once per decision.
 - **Choice:** several, with a separate roadmap and progress per goal.
 - **Why:** matches how developers plan; the schema is keyed by goal so it costs little. Trade-off: the same skill can appear in several roadmaps, so completion semantics must be handled per goal.
 - **Agent's role:** designed the schema to allow either; user chose.
-- **Commits:** `df2e40a` (schema and screens; per-goal roadmaps and progress come later)
+- **Commits:** `df2e40a` (schema and screens), `98957bc` (per-goal roadmaps and progress)
 - **Looking back:** to be filled in.
 
 ### D5. Default AI model is claude-sonnet-5-5, configurable
@@ -126,7 +126,7 @@ Copy the block below once per decision.
 - **Choice:** a tunable formula based on level change, clearly labelled as an estimate, plus deterministic search links per skill name.
 - **Why:** no hallucinated URLs or false precision, and no content-authoring work in the MVP. Trade-off: generic resources.
 - **Agent's role:** proposed the options; user accepted.
-- **Commits:** none yet
+- **Commits:** `98957bc`
 - **Looking back:** to be filled in.
 
 ### D7. The worklog is the single source of truth for decisions
@@ -186,7 +186,7 @@ Copy the block below once per decision.
 - **Choice:** one roadmap per goal, updated in a transaction. Completed steps are kept if still relevant, reopened if the target level rose, and archived if no longer needed.
 - **Why:** simpler queries and no version bookkeeping. Trade-off: no full roadmap history.
 - **Agent's role:** proposed; user approved.
-- **Commits:** `2488ea7`
+- **Commits:** `98957bc`
 - **Looking back:** to be filled in.
 
 ### D12. No background job queue in the MVP

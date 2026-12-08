@@ -72,6 +72,7 @@ defmodule SkillpathAiWeb.DashboardLive do
                 <.link navigate={~p"/goals/#{goal.id}"} class="font-semibold hover:underline">{goal.title}</.link>
                 <div class="flex gap-2">
                   <.link navigate={~p"/goals/#{goal.id}/gap"} class="btn btn-ghost btn-xs">Gap analysis</.link>
+                  <.link navigate={~p"/goals/#{goal.id}/assistant"} class="btn btn-ghost btn-xs">Assistant</.link>
                   <.link navigate={~p"/goals/#{goal.id}/roadmap"} class="btn btn-primary btn-xs">Roadmap</.link>
                 </div>
               </div>

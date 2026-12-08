@@ -148,7 +148,8 @@ Conventions: user-owned tables use `binary_id` PKs (defence in depth against enu
 | `goal_skills` | `goal_id`, `skill_id`, `required_level` 1–4, `reason`, `origin` (template/user) | unique (`goal_id`,`skill_id`) |
 | `roadmaps` | `user_id`, `goal_id`, `generated_at`, `inputs_hash` | unique (`goal_id`): one live roadmap per goal, reconciled in place; `inputs_hash` lets an unchanged plan skip all writes |
 | `roadmap_steps` | `roadmap_id`, `user_id`, `skill_id`, `position`, `from_level`, `target_level`, `kind` (required/prerequisite), `reason`, `needed_by` (skill ids), `effort_hours`, `status` (pending/completed/archived), `completed_level`, `completed_at` | unique (`roadmap_id`,`skill_id`); index (`roadmap_id`,`position`); `completed_level` is what survives recalculation |
-| `conversations`, `messages` (later milestone) | `user_id`, optional `goal_id`; `role`, `content`, `source` (ai/fallback) | index (`conversation_id`, `inserted_at`) |
+| `conversations` | `user_id`, `goal_id` | unique (`goal_id`): one conversation per goal; deleted with the goal |
+| `messages` | `conversation_id`, `user_id`, `role` (user/assistant), `content`, `source` (ai/fallback), microsecond `inserted_at` | index (`conversation_id`, `inserted_at`); trimmed to the newest 200 per conversation |
 
 Notes: absent `user_skills` row ≡ level 0. Prerequisite reasons are derived, not free text, so they cannot contradict the graph. Pagination is needed only for messages and (later) history; taxonomy and per-user lists are small.
 
@@ -193,6 +194,14 @@ Complexity is trivial at this scale (100 nodes), so there are no caching or opti
 - **Prompt injection:** user text and goal descriptions are untrusted data in the prompt; the system prompt is fixed; the model has no tools that mutate state.
 - **Fallback:** `Assistant.Fallback` produces deterministic answers (explain gap, next step, why a skill matters via its hierarchy path and `needed_by`) from the engine. Used on any failure, and labelled `source: fallback` in the UI. Built **before** the real provider.
 - **Async:** LiveView `start_async` with a supervised task; no streaming in MVP. Provider tests use `Req.Test` stubs, so CI never calls the network.
+
+### P8 as built
+
+Implemented in `SkillpathAi.Assistant.*`: `Context` (whitelisted data only: no ids, email, goal description or profile notes), `Fallback` (deterministic), `Provider` behaviour with a `Providers.Anthropic` adapter on `Req`, `Prompt` (fixed system prompt, data passed as one escaped JSON block), `Response` (strict validation), `Guard` (per-user rate limits and circuit breaker). Known limits:
+
+- The model's `next_skill` is validated against the graph, but skill names mentioned in free-form answer text are not. The UI therefore labels AI output as advisory and the roadmap order always comes from the engine.
+- `Guard` state is per node (ETS), so behind a load balancer the effective limits multiply by the number of nodes.
+- Provider calls run in a LiveView `start_async` task; there is no streaming.
 
 ## P9. Background processing, deployment, scaling (proposed)
 

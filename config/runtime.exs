@@ -20,6 +20,19 @@ if System.get_env("PHX_SERVER") do
   config :skillpath_ai, SkillpathAiWeb.Endpoint, server: true
 end
 
+# AI assistant secrets and overrides come from the environment only.
+# Without ANTHROPIC_API_KEY the assistant answers with deterministic fallback guidance.
+if config_env() != :test do
+  assistant_overrides =
+    [
+      api_key: System.get_env("ANTHROPIC_API_KEY"),
+      model: System.get_env("ASSISTANT_MODEL")
+    ]
+    |> Enum.reject(fn {_key, value} -> value in [nil, ""] end)
+
+  config :skillpath_ai, SkillpathAi.Assistant, assistant_overrides
+end
+
 config :skillpath_ai, SkillpathAiWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 

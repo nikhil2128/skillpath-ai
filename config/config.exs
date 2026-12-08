@@ -47,6 +47,23 @@ config :phoenix_live_view,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
+# AI learning assistant. The provider and model are configurable (decision D5).
+# The API key is never set here: see config/runtime.exs (ANTHROPIC_API_KEY).
+config :skillpath_ai, SkillpathAi.Assistant,
+  provider: SkillpathAi.Assistant.Providers.Anthropic,
+  model: "claude-sonnet-5-5",
+  max_tokens: 700,
+  connect_timeout: 3_000,
+  receive_timeout: 20_000,
+  max_retries: 2,
+  # Soft limit: past it the user still gets deterministic fallback answers.
+  ai_per_minute: 5,
+  ai_per_day: 60,
+  # Hard limit on questions of any kind (protects storage and CPU).
+  ask_per_minute: 20,
+  breaker_threshold: 3,
+  breaker_cooldown_seconds: 60
+
 config :skillpath_ai, SkillpathAi.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure esbuild (the version is required)

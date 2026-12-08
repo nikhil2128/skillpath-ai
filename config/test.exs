@@ -42,3 +42,11 @@ config :phoenix_live_view,
 # Sort query params output of verified routes for robust url comparisons
 config :phoenix,
   sort_verified_routes_query_params: true
+
+# The assistant talks to a stub provider in tests; no network is ever used.
+config :skillpath_ai, SkillpathAi.Assistant,
+  provider: SkillpathAi.Assistant.TestProvider,
+  api_key: "test-key",
+  ai_per_minute: 1_000,
+  ai_per_day: 10_000,
+  ask_per_minute: 1_000

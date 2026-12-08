@@ -26,6 +26,7 @@ defmodule SkillpathAiWeb.RoadmapLive do
         <:subtitle>{@goal.title}</:subtitle>
         <:actions>
           <.link navigate={~p"/goals/#{@goal.id}/gap"} class="btn btn-ghost btn-sm">Gap analysis</.link>
+          <.link navigate={~p"/goals/#{@goal.id}/assistant"} class="btn btn-ghost btn-sm">Ask the assistant</.link>
           <.link navigate={~p"/goals/#{@goal.id}"} class="btn btn-ghost btn-sm">Edit requirements</.link>
         </:actions>
       </.header>

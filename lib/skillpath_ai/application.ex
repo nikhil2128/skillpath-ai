@@ -12,6 +12,7 @@ defmodule SkillpathAi.Application do
       SkillpathAi.Repo,
       {DNSCluster, query: Application.get_env(:skillpath_ai, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: SkillpathAi.PubSub},
+      SkillpathAi.Assistant.Guard,
       # Start a worker by calling: SkillpathAi.Worker.start_link(arg)
       # {SkillpathAi.Worker, arg},
       # Start to serve requests, typically the last entry

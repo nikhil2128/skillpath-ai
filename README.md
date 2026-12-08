@@ -52,6 +52,17 @@ mix precommit       # compile (warnings as errors), format, test
 
 Database credentials default to `postgres` / `postgres` on localhost. Override with the standard `PGUSER` and `PGPASSWORD` environment variables (dev and test).
 
+### AI assistant configuration
+
+The assistant works without any AI service: it then gives deterministic guidance built from your gap analysis and roadmap. To enable AI answers, set environment variables (never commit them):
+
+| Variable | Purpose |
+|---|---|
+| `ANTHROPIC_API_KEY` | Enables the AI provider. Without it the assistant uses the deterministic fallback. |
+| `ASSISTANT_MODEL` | Optional model override (default `claude-sonnet-5-5`). |
+
+The provider module, timeouts, retries, rate limits and circuit breaker are configured under `SkillpathAi.Assistant` in `config/config.exs`.
+
 ## Testing
 
 Tests will be maintained using ExUnit and the Phoenix testing conventions.
