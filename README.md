@@ -32,7 +32,7 @@ The final architecture and dependency choices will be documented in ARCHITECTURE
 | [AGENTS.md](AGENTS.md) | Engineering guidelines and development standards |
 | [PRODUCT_SPEC.md](PRODUCT_SPEC.md) | Product requirements and functionality |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Application architecture and technical design |
-| [DECISIONS.md](DECISIONS.md) | Technical decisions and rationale |
+| [.worklog/README.md](.worklog/README.md) | Engineering decision log and rationale |
 
 ## Project Structure
 
@@ -42,7 +42,15 @@ The final directory structure will be established after the initial architecture
 
 ## Development Setup
 
-Development setup instructions will be added after the Phoenix application foundation has been established.
+Requirements: Elixir 1.20+ / Erlang OTP 29, PostgreSQL.
+
+```
+mix setup           # deps, database, assets
+mix phx.server      # http://localhost:4000
+mix precommit       # compile (warnings as errors), format, test
+```
+
+Database credentials default to `postgres` / `postgres` on localhost. Override with the standard `PGUSER` and `PGPASSWORD` environment variables (dev and test).
 
 ## Testing
 

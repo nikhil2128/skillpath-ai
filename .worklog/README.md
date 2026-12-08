@@ -57,6 +57,162 @@ Copy the block below once per decision.
 - **Commits:** short hashes of the commits tagged `Decision: D1`, filled in as you go
 - **Looking back:** would you decide the same way? What would you change with more time?
 
+### D1. Goal data: custom goals plus curated templates
+
+- **When:** day 1
+- **Area:** data
+- **Context:** `skills.json` has no role, stack or required-level data, but the spec needs goals with skill requirements.
+- **Options considered:** user-built goals only; curated templates only; AI-generated requirements; custom goals plus templates.
+- **Choice:** custom goals plus a small curated set of common engineering-role templates that reference only `skills.json` ids (enforced by a test). AI-suggested goals are drafts the user must confirm.
+- **Why:** gives a usable start without inventing taxonomy data, and keeps AI from writing data on its own. Trade-off: templates are hand-authored content that needs upkeep.
+- **Agent's role:** inspected the data, found the gap, proposed the options; the decision was made by the user.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D2. Prerequisite threshold is Beginner (level 1)
+
+- **When:** day 1
+- **Area:** business rules
+- **Context:** an implied prerequisite needs a minimum level to count as satisfied.
+- **Options considered:** level 1 (Beginner); level 2 (Intermediate).
+- **Choice:** level 1, held in one configurable constant.
+- **Why:** avoids bloating roadmaps with prerequisites the user only needs to understand at a basic level. Trade-off: some dependents may be started with shallow groundwork.
+- **Agent's role:** proposed default 1 and flagged it as open; user confirmed.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D3. Completing a step never changes proficiency automatically
+
+- **When:** day 1
+- **Area:** product behaviour
+- **Context:** whether finishing a learning step should raise the skill level in the user's profile.
+- **Options considered:** automatic update; ask the user first; never update.
+- **Choice:** ask the user before changing their profile.
+- **Why:** proficiency is the user's own assessment and drives the deterministic analysis, so it should only change by their choice. Trade-off: one extra prompt per completed step.
+- **Agent's role:** raised the question; user decided.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D4. Multiple active goals, each with its own roadmap and progress
+
+- **When:** day 1
+- **Area:** data, product behaviour
+- **Context:** whether a user can pursue more than one goal at once.
+- **Options considered:** one active goal; several active goals.
+- **Choice:** several, with a separate roadmap and progress per goal.
+- **Why:** matches how developers plan; the schema is keyed by goal so it costs little. Trade-off: the same skill can appear in several roadmaps, so completion semantics must be handled per goal.
+- **Agent's role:** designed the schema to allow either; user chose.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D5. Default AI model is claude-sonnet-5-5, configurable
+
+- **When:** day 1
+- **Area:** agent setup
+- **Context:** the assistant needs an LLM provider and model.
+- **Options considered:** a smaller, cheaper model; Claude Sonnet 5.5; hard-coding a provider.
+- **Choice:** `claude-sonnet-5-5` as the default, with provider and model set through runtime configuration. Deterministic fallback remains for provider failures.
+- **Why:** quality for explanations while staying swappable. Trade-off: higher cost per request, mitigated by rate limits and token caps.
+- **Agent's role:** suggested a Claude model; user picked the specific model.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D6. Placeholder effort estimates and deterministic resource links
+
+- **When:** day 1
+- **Area:** product content
+- **Context:** the data has no effort or resource information.
+- **Options considered:** AI-generated estimates and URLs; a curated resource file; deterministic formula and search links.
+- **Choice:** a tunable formula based on level change, clearly labelled as an estimate, plus deterministic search links per skill name.
+- **Why:** no hallucinated URLs or false precision, and no content-authoring work in the MVP. Trade-off: generic resources.
+- **Agent's role:** proposed the options; user accepted.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D7. The worklog is the single source of truth for decisions
+
+- **When:** day 1
+- **Area:** tooling, documentation
+- **Context:** README and ARCHITECTURE referenced a `DECISIONS.md` that does not exist, conflicting with AGENTS.md.
+- **Options considered:** create a pointer `DECISIONS.md`; remove the references.
+- **Choice:** removed all `DECISIONS.md` references; `.worklog/README.md` keeps its existing template.
+- **Why:** one log avoids drift.
+- **Agent's role:** found the inconsistency; edited README.md and ARCHITECTURE.md as instructed.
+- **Commits:** none yet (working-tree change, uncommitted)
+- **Looking back:** to be filled in.
+
+### D8. Modular monolith with a pure Analysis engine
+
+- **When:** day 1
+- **Area:** architecture
+- **Context:** the initial four contexts (Accounts, Skills, Learning, Agents) would leave Learning owning profile, goals, gaps, roadmaps and progress.
+- **Options considered:** the original four contexts; a split into Accounts, Skills, Profiles, Goals, Learning, Assistant plus a database-free Analysis module; microservices.
+- **Choice:** the split of seven modules in ARCHITECTURE.md P2. `Agents` is renamed `Assistant`. `Analysis` takes plain data and never touches the database or an LLM.
+- **Why:** clear boundaries, and the deterministic engine is testable alone. Trade-off: more modules up front.
+- **Agent's role:** proposed the split; user approved.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D9. `parent_id` is the only prerequisite edge
+
+- **When:** day 1
+- **Area:** data, business rules
+- **Context:** `skills.json` has only `id`, `name`, `parent_id`; AGENTS.md forbids inventing prerequisites.
+- **Options considered:** use `parent_id` as given; add a hand-curated prerequisite overlay; let AI propose edges.
+- **Choice:** use `parent_id` unchanged. The engine handles a general DAG with a cycle check, so an overlay can be added later with approval.
+- **Why:** it is the only authoritative data. Trade-off: some edges are debatable (e.g. Next.js under Node.js) and we do not correct them.
+- **Agent's role:** inspected the data and listed the debatable edges; user approved.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D10. Demonstrated-competence rule for implied prerequisites
+
+- **When:** day 1
+- **Area:** business rules
+- **Context:** a user may be strong in a skill but never have rated its parent.
+- **Options considered:** always flag every ancestor of a required skill; flag ancestors only while the dependent skill still has a gap.
+- **Choice:** ancestors are flagged only while the dependent skill has a gap.
+- **Why:** avoids telling an Advanced Next.js user to learn Node.js. Trade-off: a missing parent is not reported once the child is satisfied.
+- **Agent's role:** proposed the rule; user approved.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D11. One live roadmap per goal, reconciled in place
+
+- **When:** day 1
+- **Area:** data
+- **Context:** the spec requires completed progress to survive recalculation.
+- **Options considered:** a new versioned roadmap per recalculation; one roadmap per goal updated in a transaction.
+- **Choice:** one roadmap per goal, updated in a transaction. Completed steps are kept if still relevant, reopened if the target level rose, and archived if no longer needed.
+- **Why:** simpler queries and no version bookkeeping. Trade-off: no full roadmap history.
+- **Agent's role:** proposed; user approved.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D12. No background job queue in the MVP
+
+- **When:** day 1
+- **Area:** architecture
+- **Context:** the stack guidelines favour background jobs only where genuinely needed.
+- **Options considered:** add Oban now; supervised async tasks only.
+- **Choice:** supervised async tasks. Recalculation runs in milliseconds in memory and AI calls run as async tasks.
+- **Why:** one less dependency and moving part. Trade-off: no durable retries, so revisit if we add email or batch work.
+- **Agent's role:** proposed; user approved.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
+### D13. Build the deterministic assistant fallback before the AI provider
+
+- **When:** day 1
+- **Area:** agent setup
+- **Context:** the spec requires graceful behaviour when the AI provider is unavailable.
+- **Options considered:** provider first, fallback later; fallback first.
+- **Choice:** fallback first, then the provider adapter.
+- **Why:** the app is fully useful without AI, and failure handling cannot be forgotten. Trade-off: the AI feature arrives later.
+- **Agent's role:** proposed; user approved.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
 ---
 
 ### Example
