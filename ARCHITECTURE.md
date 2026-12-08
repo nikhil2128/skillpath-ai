@@ -137,7 +137,7 @@ lib/skillpath_ai_web/live/{dashboard,skills,goals,gap,roadmap,progress,assistant
 
 ## P4. Database schema (proposed)
 
-Conventions: user-owned tables use `binary_id` PKs (defence in depth against enumeration; authorization is still enforced by scoped queries); taxonomy keeps its source integer id. CHECK constraints for levels; FKs `on_delete` explicit; every user-owned table carries `user_id` directly so isolation is a single `WHERE`.
+Conventions: user-owned tables use `binary_id` PKs (defence in depth against enumeration; authorization is still enforced by scoped queries); taxonomy keeps its source integer id. CHECK constraints for levels; FKs `on_delete` explicit; user-owned tables carry `user_id` directly so isolation is a single `WHERE`; child rows (`goal_skills`) are reachable only through a goal that was fetched with that filter.
 
 | Table | Key columns | Constraints / indexes |
 |---|---|---|
@@ -156,7 +156,7 @@ Notes: absent `user_skills` row ≡ level 0. Prerequisite reasons are derived, n
 
 | Spec need | Not in `skills.json` | Proposal (needs approval) |
 |---|---|---|
-| Goal requirements + levels | no roles/stacks, no levels | (a) users build a goal by picking taxonomy skills + levels (always available); (b) a small set of **curated goal templates** in `priv/` referencing taxonomy ids only, enforced by a test that every id exists; (c) optional AI "suggest requirements", constrained to existing skill ids, shown to the user for confirmation and never saved automatically |
+| Goal requirements + levels | no roles/stacks, no levels | (a) users build a goal by picking taxonomy skills + levels (always available); (b) a small set of **curated goal templates** (implemented in `Goals.Templates`, resolved against `skills.json` at compile time so an unknown skill fails the build); (c) optional AI "suggest requirements", constrained to existing skill ids, shown to the user for confirmation and never saved automatically |
 | Step description | none | deterministic: hierarchy path + level change (e.g. "JavaScript › Node.js › Next.js: 1 → 3"); AI may add an optional, cached, clearly-labelled blurb |
 | Recommended resources | none | MVP: deterministic search/docs links per skill name; AI may suggest resource *titles* (labelled AI-suggested, no URLs trusted). A curated resource file is a later content task |
 | Effort estimate | none | deterministic formula from level delta using tunable constants (placeholder, e.g. hours per level step), shown as "estimate". These numbers are our heuristic, not data, and will be documented as such |

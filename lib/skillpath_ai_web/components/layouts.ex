@@ -44,6 +44,7 @@ defmodule SkillpathAiWeb.Layouts do
           <ul class="menu menu-horizontal gap-1 px-0">
             <li><.link navigate={~p"/dashboard"}>Dashboard</.link></li>
             <li><.link navigate={~p"/skills"}>My Skills</.link></li>
+            <li><.link navigate={~p"/goals"}>Goals</.link></li>
           </ul>
         </nav>
       </div>
@@ -60,6 +61,7 @@ defmodule SkillpathAiWeb.Layouts do
           >
             <li class="sm:hidden"><.link navigate={~p"/dashboard"}>Dashboard</.link></li>
             <li class="sm:hidden"><.link navigate={~p"/skills"}>My Skills</.link></li>
+            <li class="sm:hidden"><.link navigate={~p"/goals"}>Goals</.link></li>
             <li><.link navigate={~p"/users/settings"}>Settings</.link></li>
             <li><.link href={~p"/users/log-out"} method="delete">Log out</.link></li>
           </ul>
