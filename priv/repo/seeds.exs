@@ -9,3 +9,6 @@
 #
 # We recommend using the bang functions (`insert!`, `update!`
 # and so on) as they will fail if something goes wrong.
+
+# Import the skill taxonomy from skills.json (idempotent).
+{:ok, _count} = SkillpathAi.Skills.import_taxonomy()

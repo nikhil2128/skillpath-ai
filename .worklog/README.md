@@ -150,7 +150,7 @@ Copy the block below once per decision.
 - **Choice:** the split of seven modules in ARCHITECTURE.md P2. `Agents` is renamed `Assistant`. `Analysis` takes plain data and never touches the database or an LLM.
 - **Why:** clear boundaries, and the deterministic engine is testable alone. Trade-off: more modules up front.
 - **Agent's role:** proposed the split; user approved.
-- **Commits:** none yet
+- **Commits:** `99044fd` (Phoenix foundation; decision recorded in `d14832a`)
 - **Looking back:** to be filled in.
 
 ### D9. `parent_id` is the only prerequisite edge
@@ -222,7 +222,7 @@ Copy the block below once per decision.
 - **Choice:** the generator-provided `mix phx.gen.auth` (LiveView, UUID primary keys, bcrypt hashing, scope pattern). Accounts are created by email and confirmed by magic link; a user can then set a password from settings. Password is never accepted at registration.
 - **Why:** avoids the credential pre-stuffing attack the generator docs describe (an attacker pre-registering a victim's email with a password), reuses reviewed code, and works in dev without an email provider. Trade-off: production needs a real mail provider for magic links.
 - **Agent's role:** laid out the three options and the security trade-offs; the user chose magic link plus password.
-- **Commits:** none yet
+- **Commits:** `66ded73`
 - **Looking back:** to be filled in.
 
 ---
