@@ -1,0 +1,21 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+/deps/
+/_build/
+/cover/
+
+# Runtime files
+*.beam
+*.ez
+
+# Editor and operating system
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
