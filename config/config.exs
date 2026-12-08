@@ -7,6 +7,19 @@
 # General application configuration
 import Config
 
+config :skillpath_ai, :scopes,
+  user: [
+    default: true,
+    module: SkillpathAi.Accounts.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :binary_id,
+    schema_table: :users,
+    test_data_fixture: SkillpathAi.AccountsFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 config :skillpath_ai,
   ecto_repos: [SkillpathAi.Repo],
   generators: [timestamp_type: :utc_datetime]

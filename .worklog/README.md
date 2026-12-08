@@ -213,6 +213,18 @@ Copy the block below once per decision.
 - **Commits:** none yet
 - **Looking back:** to be filled in.
 
+### D14. Authentication: magic link plus optional password, via the Phoenix generator
+
+- **When:** day 1
+- **Area:** security
+- **Context:** the product needs secure authentication; AGENTS.md requires established practices and secure password hashing.
+- **Options considered:** magic link only; magic link plus password; password only; a hand-rolled or third-party auth library.
+- **Choice:** the generator-provided `mix phx.gen.auth` (LiveView, UUID primary keys, bcrypt hashing, scope pattern). Accounts are created by email and confirmed by magic link; a user can then set a password from settings. Password is never accepted at registration.
+- **Why:** avoids the credential pre-stuffing attack the generator docs describe (an attacker pre-registering a victim's email with a password), reuses reviewed code, and works in dev without an email provider. Trade-off: production needs a real mail provider for magic links.
+- **Agent's role:** laid out the three options and the security trade-offs; the user chose magic link plus password.
+- **Commits:** none yet
+- **Looking back:** to be filled in.
+
 ---
 
 ### Example

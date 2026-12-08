@@ -35,35 +35,42 @@ defmodule SkillpathAiWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
+    <header class="navbar border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8">
+      <div class="flex-1 gap-6">
+        <a href={~p"/"} class="flex w-fit items-center gap-2 font-semibold">
+          <.icon name="hero-map" class="size-6 text-primary" /> SkillPath AI
         </a>
+        <nav :if={@current_scope} aria-label="Main" class="hidden sm:block">
+          <ul class="menu menu-horizontal gap-1 px-0">
+            <li><.link navigate={~p"/dashboard"}>Dashboard</.link></li>
+          </ul>
+        </nav>
       </div>
-      <div class="flex-none">
-        <ul class="flex px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-          <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
+      <div class="flex flex-none items-center gap-3">
+        <.theme_toggle />
+        <div :if={@current_scope} class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm">
+            <.icon name="hero-user-circle" class="size-5" />
+            <span class="hidden max-w-40 truncate sm:inline">{@current_scope.user.email}</span>
+          </div>
+          <ul
+            tabindex="0"
+            class="menu dropdown-content z-10 mt-2 w-52 rounded-box bg-base-100 p-2 shadow"
+          >
+            <li class="sm:hidden"><.link navigate={~p"/dashboard"}>Dashboard</.link></li>
+            <li><.link navigate={~p"/users/settings"}>Settings</.link></li>
+            <li><.link href={~p"/users/log-out"} method="delete">Log out</.link></li>
+          </ul>
+        </div>
+        <div :if={!@current_scope} class="flex gap-2">
+          <.link navigate={~p"/users/log-in"} class="btn btn-ghost btn-sm">Log in</.link>
+          <.link navigate={~p"/users/register"} class="btn btn-primary btn-sm">Sign up</.link>
+        </div>
       </div>
     </header>
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
+    <main class="px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl space-y-6">
         {render_slot(@inner_block)}
       </div>
     </main>
