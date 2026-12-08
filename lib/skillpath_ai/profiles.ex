@@ -33,6 +33,35 @@ defmodule SkillpathAi.Profiles do
     |> Map.new()
   end
 
+  @doc "Number of skills in the user's profile."
+  @spec count_user_skills(Scope.t()) :: non_neg_integer()
+  def count_user_skills(%Scope{user: user}) do
+    Repo.aggregate(from(us in UserSkill, where: us.user_id == ^user.id), :count)
+  end
+
+  @doc """
+  Sets the user's level for a skill, creating the entry if needed.
+
+  Used for the explicit "update my skills?" confirmation after completing a
+  learning step (decision D3). Never lowers an existing level.
+  """
+  @spec raise_level(Scope.t(), integer(), 1..4) ::
+          {:ok, UserSkill.t()} | {:error, Ecto.Changeset.t()}
+  def raise_level(%Scope{user: user} = scope, skill_id, level) when is_integer(skill_id) do
+    case Repo.one(
+           from us in UserSkill, where: us.user_id == ^user.id and us.skill_id == ^skill_id
+         ) do
+      nil ->
+        create_user_skill(scope, %{skill_id: skill_id, level: level})
+
+      %UserSkill{level: current} = user_skill when current < level ->
+        update_user_skill(scope, user_skill, %{level: level})
+
+      %UserSkill{} = user_skill ->
+        {:ok, user_skill}
+    end
+  end
+
   @doc "Fetches one of the user's entries, or `nil` (also for malformed or foreign ids)."
   @spec get_user_skill(Scope.t(), term()) :: UserSkill.t() | nil
   def get_user_skill(%Scope{user: user}, id) do

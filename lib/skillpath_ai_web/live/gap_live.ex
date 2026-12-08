@@ -20,6 +20,9 @@ defmodule SkillpathAiWeb.GapLive do
         Skill gap analysis
         <:subtitle>{@goal.title}</:subtitle>
         <:actions>
+          <.link navigate={~p"/goals/#{@goal.id}/roadmap"} class="btn btn-primary btn-sm">
+            View roadmap
+          </.link>
           <.link navigate={~p"/goals/#{@goal.id}"} class="btn btn-ghost btn-sm">
             Edit requirements
           </.link>

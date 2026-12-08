@@ -146,8 +146,8 @@ Conventions: user-owned tables use `binary_id` PKs (defence in depth against enu
 | `user_skills` | `user_id`, `skill_id`, `level` 0–4, `years_experience`, `notes` | unique (`user_id`,`skill_id`); CHECK level 0..4 |
 | `goals` | `user_id`, `title`, `kind` (role/project/stack/specialization), `description`, `status`, `template_key` | index (`user_id`,`status`) |
 | `goal_skills` | `goal_id`, `skill_id`, `required_level` 1–4, `reason`, `origin` (template/user) | unique (`goal_id`,`skill_id`) |
-| `roadmaps` | `user_id`, `goal_id`, `generated_at`, `inputs_hash` | unique (`goal_id`) — one live roadmap per goal, reconciled in place |
-| `roadmap_steps` | `roadmap_id`, `user_id`, `skill_id`, `position`, `from_level`, `target_level`, `kind` (required/prerequisite), `reason` (structured: needed_by skill ids), `effort_hours`, `status`, `completed_at` | unique (`roadmap_id`,`skill_id`); index (`roadmap_id`,`position`) |
+| `roadmaps` | `user_id`, `goal_id`, `generated_at`, `inputs_hash` | unique (`goal_id`): one live roadmap per goal, reconciled in place; `inputs_hash` lets an unchanged plan skip all writes |
+| `roadmap_steps` | `roadmap_id`, `user_id`, `skill_id`, `position`, `from_level`, `target_level`, `kind` (required/prerequisite), `reason`, `needed_by` (skill ids), `effort_hours`, `status` (pending/completed/archived), `completed_level`, `completed_at` | unique (`roadmap_id`,`skill_id`); index (`roadmap_id`,`position`); `completed_level` is what survives recalculation |
 | `conversations`, `messages` (later milestone) | `user_id`, optional `goal_id`; `role`, `content`, `source` (ai/fallback) | index (`conversation_id`, `inserted_at`) |
 
 Notes: absent `user_skills` row ≡ level 0. Prerequisite reasons are derived, not free text, so they cannot contradict the graph. Pagination is needed only for messages and (later) history; taxonomy and per-user lists are small.

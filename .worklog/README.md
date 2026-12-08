@@ -78,7 +78,7 @@ Copy the block below once per decision.
 - **Choice:** level 1, held in one configurable constant.
 - **Why:** avoids bloating roadmaps with prerequisites the user only needs to understand at a basic level. Trade-off: some dependents may be started with shallow groundwork.
 - **Agent's role:** proposed default 1 and flagged it as open; user confirmed.
-- **Commits:** none yet
+- **Commits:** `2488ea7`
 - **Looking back:** to be filled in.
 
 ### D3. Completing a step never changes proficiency automatically
@@ -90,7 +90,7 @@ Copy the block below once per decision.
 - **Choice:** ask the user before changing their profile.
 - **Why:** proficiency is the user's own assessment and drives the deterministic analysis, so it should only change by their choice. Trade-off: one extra prompt per completed step.
 - **Agent's role:** raised the question; user decided.
-- **Commits:** none yet
+- **Commits:** `2488ea7`
 - **Looking back:** to be filled in.
 
 ### D4. Multiple active goals, each with its own roadmap and progress
@@ -174,7 +174,7 @@ Copy the block below once per decision.
 - **Choice:** ancestors are flagged only while the dependent skill has a gap.
 - **Why:** avoids telling an Advanced Next.js user to learn Node.js. Trade-off: a missing parent is not reported once the child is satisfied.
 - **Agent's role:** proposed the rule; user approved.
-- **Commits:** none yet
+- **Commits:** `2488ea7`
 - **Looking back:** to be filled in.
 
 ### D11. One live roadmap per goal, reconciled in place
@@ -186,7 +186,7 @@ Copy the block below once per decision.
 - **Choice:** one roadmap per goal, updated in a transaction. Completed steps are kept if still relevant, reopened if the target level rose, and archived if no longer needed.
 - **Why:** simpler queries and no version bookkeeping. Trade-off: no full roadmap history.
 - **Agent's role:** proposed; user approved.
-- **Commits:** none yet
+- **Commits:** `2488ea7`
 - **Looking back:** to be filled in.
 
 ### D12. No background job queue in the MVP
