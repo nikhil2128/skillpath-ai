@@ -1,6 +1,6 @@
-defmodule SkillpathAi.Assistant.Providers.Anthropic do
+defmodule SkillpathAi.Assistant.Providers.OpenAI do
   @moduledoc """
-  Anthropic Messages API adapter built on `Req`.
+  OpenAI Chat Completions adapter built on `Req`.
 
   Applies explicit connect and receive timeouts and a bounded number of
   retries (429, 5xx and timeouts only). Errors are reduced to generic atoms so
@@ -8,8 +8,7 @@ defmodule SkillpathAi.Assistant.Providers.Anthropic do
   """
   @behaviour SkillpathAi.Assistant.Provider
 
-  @default_base_url "https://api.anthropic.com"
-  @api_version "2023-06-01"
+  @default_base_url "https://api.openai.com"
 
   @impl true
   def complete(%{system: system, prompt: prompt}, opts) do
@@ -23,16 +22,18 @@ defmodule SkillpathAi.Assistant.Providers.Anthropic do
     body = %{
       model: Keyword.fetch!(opts, :model),
       max_tokens: Keyword.fetch!(opts, :max_tokens),
-      system: system,
-      messages: [%{role: "user", content: prompt}]
+      messages: [
+        %{role: "system", content: system},
+        %{role: "user", content: prompt}
+      ]
     }
 
     req =
       Req.new(
         base_url: Keyword.get(opts, :base_url, @default_base_url),
-        url: "/v1/messages",
+        url: "/v1/chat/completions",
         method: :post,
-        headers: [{"x-api-key", api_key}, {"anthropic-version", @api_version}],
+        auth: {:bearer, api_key},
         json: body,
         connect_options: [timeout: Keyword.fetch!(opts, :connect_timeout)],
         receive_timeout: Keyword.fetch!(opts, :receive_timeout),
@@ -45,13 +46,13 @@ defmodule SkillpathAi.Assistant.Providers.Anthropic do
     req |> Req.request() |> interpret()
   end
 
-  defp interpret({:ok, %Req.Response{status: 200, body: %{"content" => content} = body}})
-       when is_list(content) do
-    text = for %{"type" => "text", "text" => text} <- content, into: "", do: text
+  defp interpret({:ok, %Req.Response{status: 200, body: %{"choices" => [choice | _]}}})
+       when is_map(choice) do
+    text = get_in(choice, ["message", "content"])
 
     cond do
-      body["stop_reason"] == "max_tokens" -> {:error, :truncated}
-      text == "" -> {:error, :invalid_response}
+      choice["finish_reason"] == "length" -> {:error, :truncated}
+      not is_binary(text) or text == "" -> {:error, :invalid_response}
       true -> {:ok, text}
     end
   end

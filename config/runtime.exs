@@ -20,14 +20,35 @@ if System.get_env("PHX_SERVER") do
   config :skillpath_ai, SkillpathAiWeb.Endpoint, server: true
 end
 
+# Development convenience: load KEY=value lines from a gitignored `.env.local`
+# (see `.env.example`). Real environment variables always take precedence.
+if config_env() == :dev and File.exists?(".env.local") do
+  ".env.local"
+  |> File.stream!()
+  |> Stream.map(&String.trim/1)
+  |> Stream.reject(&(&1 == "" or String.starts_with?(&1, "#")))
+  |> Enum.each(fn line ->
+    case String.split(line, "=", parts: 2) do
+      [key, value] ->
+        key = String.trim(key)
+
+        if System.get_env(key) == nil,
+          do: System.put_env(key, value |> String.trim() |> String.trim("\"") |> String.trim("'"))
+
+      _ ->
+        :ok
+    end
+  end)
+end
+
 config :skillpath_ai, trust_proxy_headers: System.get_env("TRUST_PROXY_HEADERS") == "true"
 
 # AI assistant secrets and overrides come from the environment only.
-# Without ANTHROPIC_API_KEY the assistant answers with deterministic fallback guidance.
+# Without OPENAI_API_KEY the assistant answers with deterministic fallback guidance.
 if config_env() != :test do
   assistant_overrides =
     [
-      api_key: System.get_env("ANTHROPIC_API_KEY"),
+      api_key: System.get_env("OPENAI_API_KEY"),
       model: System.get_env("ASSISTANT_MODEL")
     ]
     |> Enum.reject(fn {_key, value} -> value in [nil, ""] end)

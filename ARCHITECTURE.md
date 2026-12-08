@@ -130,7 +130,7 @@ lib/skillpath_ai/
     effort.ex                        # level-delta -> hours (config)
   learning.ex, learning/{roadmap.ex, roadmap_step.ex, reconciler.ex}
   assistant.ex
-  assistant/{provider.ex (behaviour), providers/anthropic.ex, context_builder.ex,
+  assistant/{provider.ex (behaviour), providers/openai.ex, context_builder.ex,
              response_schema.ex, fallback.ex, rate_limiter.ex}
 lib/skillpath_ai_web/live/{dashboard,skills,goals,gap,roadmap,progress,assistant}_live.ex
 ```
@@ -187,7 +187,7 @@ Complexity is trivial at this scale (100 nodes), so there are no caching or opti
 
 ## P8. AI integration (proposed)
 
-- **Boundary:** `Assistant.Provider` behaviour (`complete/2`) with one adapter built on `Req`. Provider choice is open (P12); a Claude model via the Messages API is the suggested default. Key from runtime env only (`config/runtime.exs`).
+- **Boundary:** `Assistant.Provider` behaviour (`complete/2`) with one adapter built on `Req`. Provider choice is open (P12); OpenAI Chat Completions is the current adapter (D17). Key from runtime env only (`config/runtime.exs`).
 - **Resilience:** explicit connect/receive timeouts, at most 2 retries with backoff on 429/5xx/timeouts, a hard per-request token cap, per-user rate and daily limits, simple circuit breaker after consecutive failures.
 - **Context minimisation:** `ContextBuilder` whitelists fields: skill names and levels, goal title, gap/roadmap summary, recent messages. No email, name or internal ids go to the provider.
 - **Structured output:** request JSON, validate with an Ecto embedded schema; any skill reference must resolve to an existing taxonomy node; reject and fall back otherwise. AI output is rendered as escaped text only. It never writes to the database, edits requirements, or changes dependency/level calculations; every mutation is a user-confirmed action through normal contexts.
@@ -197,7 +197,7 @@ Complexity is trivial at this scale (100 nodes), so there are no caching or opti
 
 ### P8 as built
 
-Implemented in `SkillpathAi.Assistant.*`: `Context` (whitelisted data only: no ids, email, goal description or profile notes), `Fallback` (deterministic), `Provider` behaviour with a `Providers.Anthropic` adapter on `Req`, `Prompt` (fixed system prompt, data passed as one escaped JSON block), `Response` (strict validation), `Guard` (per-user rate limits and circuit breaker). Known limits:
+Implemented in `SkillpathAi.Assistant.*`: `Context` (whitelisted data only: no ids, email, goal description or profile notes), `Fallback` (deterministic), `Provider` behaviour with a `Providers.OpenAI` adapter on `Req`, `Prompt` (fixed system prompt, data passed as one escaped JSON block), `Response` (strict validation), `Guard` (per-user rate limits and circuit breaker). Known limits:
 
 - The model's `next_skill` is validated against the graph, but skill names mentioned in free-form answer text are not. The UI therefore labels AI output as advisory and the roadmap order always comes from the engine.
 - `Guard` state is per node (ETS), so behind a load balancer the effective limits multiply by the number of nodes.
@@ -248,7 +248,7 @@ Engine milestones (M3, M6, M7) land their pure modules and tests before the UI t
 - **D2** `prereq_min_level` = 1 (Beginner).
 - **D3** Completing a step never changes proficiency automatically; the user is asked first.
 - **D4** Multiple active goals, each with its own roadmap and progress (matches the P4 schema; roadmap is per goal).
-- **D5** Default model `claude-sonnet-5-5`; provider and model configurable via runtime config.
+- **D5** Default model `gpt-4o-mini` (changed from `claude-sonnet-5-5` by D17); provider and model configurable via runtime config.
 - **D6** Placeholder effort estimates (clearly labelled) and deterministic resource search links for the MVP.
 - **D7** `.worklog/README.md` is the single source of truth; `DECISIONS.md` references removed.
 

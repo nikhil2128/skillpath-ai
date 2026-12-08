@@ -58,10 +58,10 @@ config :skillpath_ai, SkillpathAiWeb.AuthRateLimit,
 config :skillpath_ai, trust_proxy_headers: false
 
 # AI learning assistant. The provider and model are configurable (decision D5).
-# The API key is never set here: see config/runtime.exs (ANTHROPIC_API_KEY).
+# The API key is never set here: see config/runtime.exs (OPENAI_API_KEY).
 config :skillpath_ai, SkillpathAi.Assistant,
-  provider: SkillpathAi.Assistant.Providers.Anthropic,
-  model: "claude-sonnet-5-5",
+  provider: SkillpathAi.Assistant.Providers.OpenAI,
+  model: "gpt-4o-mini",
   max_tokens: 700,
   connect_timeout: 3_000,
   receive_timeout: 20_000,

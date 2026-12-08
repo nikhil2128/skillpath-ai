@@ -249,24 +249,14 @@ Copy the block below once per decision.
 - **Commits:** `8789e4b`
 - **Looking back:** to be filled in.
 
----
-
-### Example
-
-*Delete this example before you submit.*
-
-### D1. Use one shared formatter config instead of editor defaults
+### D17. Switch the assistant provider from Anthropic to OpenAI; key from environment
 
 - **When:** day 1
-- **Area:** tooling
-- **Context:** files written by the agent and by me were formatted differently, which made diffs noisy.
-- **Options considered:** rely on editor defaults; add a formatter with a config file in the repo.
-- **Choice:** a formatter with a config file, run before every commit.
-- **Why:** clean diffs make the agent's changes easier to review. Trade-off: one extra setup step.
-- **Agent's role:** I asked the agent to add the config and reformat the repo, then checked that only whitespace changed.
-- **Commits:** `a1b2c3d`, `e4f5a6b`
-- **Looking back:** same choice. I'd set it up before the first commit next time.
-
-## Anything else
-
-Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
+- **Area:** AI integration
+- **Context:** the user asked to use OpenAI instead of Anthropic and to provide a way to set the key. D5 had already made provider and model configurable.
+- **Options considered:** server env var; per-user key stored encrypted in the DB; both. Default model `gpt-4.1` or `gpt-4o-mini`.
+- **Choice:** replace the adapter with `Providers.OpenAI` (Chat Completions on `Req`, same timeouts, bounded retries and generic errors); key from `OPENAI_API_KEY` at runtime, with a gitignored `.env.local` loader for development; default model `gpt-4o-mini`, overridable by `ASSISTANT_MODEL`. The `Provider` behaviour, prompt, response validation and fallback are unchanged.
+- **Why:** an env key keeps secrets out of the DB and the repo and needs no new encryption machinery. Trade-off: one shared key for the whole app, so usage is limited only by the existing per-user rate limits. Supersedes the model default in D5.
+- **Agent's role:** implemented; the user chose the env-var approach and the model.
+- **Commits:** to be filled in.
+- **Looking back:** to be filled in.
