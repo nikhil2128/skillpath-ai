@@ -8,12 +8,14 @@ defmodule SkillpathAiWeb.Endpoint do
     store: :cookie,
     key: "_skillpath_ai_key",
     signing_salt: "IJ22qbM2",
-    same_site: "Lax"
+    same_site: "Lax",
+    http_only: true,
+    secure: Application.compile_env(:skillpath_ai, :secure_cookies, false)
   ]
 
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @session_options]],
-    longpoll: [connect_info: [session: @session_options]]
+    websocket: [connect_info: [:peer_data, :x_headers, session: @session_options]],
+    longpoll: [connect_info: [:peer_data, :x_headers, session: @session_options]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #

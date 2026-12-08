@@ -20,6 +20,8 @@ config :skillpath_ai, SkillpathAiWeb.Endpoint,
     ]
   ]
 
+config :skillpath_ai, :secure_cookies, true
+
 # Configure Swoosh API Client
 config :swoosh, api_client: Swoosh.ApiClient.Req
 

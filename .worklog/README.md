@@ -114,7 +114,7 @@ Copy the block below once per decision.
 - **Choice:** `claude-sonnet-5-5` as the default, with provider and model set through runtime configuration. Deterministic fallback remains for provider failures.
 - **Why:** quality for explanations while staying swappable. Trade-off: higher cost per request, mitigated by rate limits and token caps.
 - **Agent's role:** suggested a Claude model; user picked the specific model.
-- **Commits:** none yet
+- **Commits:** `80bba9d`
 - **Looking back:** to be filled in.
 
 ### D6. Placeholder effort estimates and deterministic resource links
@@ -210,7 +210,7 @@ Copy the block below once per decision.
 - **Choice:** fallback first, then the provider adapter.
 - **Why:** the app is fully useful without AI, and failure handling cannot be forgotten. Trade-off: the AI feature arrives later.
 - **Agent's role:** proposed; user approved.
-- **Commits:** none yet
+- **Commits:** `80bba9d`
 - **Looking back:** to be filled in.
 
 ### D14. Authentication: magic link plus optional password, via the Phoenix generator
@@ -223,6 +223,30 @@ Copy the block below once per decision.
 - **Why:** avoids the credential pre-stuffing attack the generator docs describe (an attacker pre-registering a victim's email with a password), reuses reviewed code, and works in dev without an email provider. Trade-off: production needs a real mail provider for magic links.
 - **Agent's role:** laid out the three options and the security trade-offs; the user chose magic link plus password.
 - **Commits:** `66ded73`
+- **Looking back:** to be filled in.
+
+### D15. Auth rate limiting, CSP with nonces, and a proxy-aware client-IP trust model
+
+- **When:** day 1
+- **Area:** security
+- **Context:** AGENTS.md requires rate limiting on sensitive endpoints and secure production defaults. The generated auth flows had none, and the app sits behind a proxy in production.
+- **Options considered:** add a rate-limit dependency (e.g. Hammer); reuse the ETS-based `SkillpathAi.Guard` already built for the assistant; rely on the reverse proxy alone. For client IP: always trust `x-forwarded-for`; never trust it; trust it only when configured.
+- **Choice:** reuse `Guard` through `SkillpathAiWeb.AuthRateLimit`, with per-IP and per-email limits (hashed identifiers) on password login, magic-link requests, registration and email change; the limit message is identical for known and unknown emails. `x-forwarded-for` (last entry) is trusted only when `TRUST_PROXY_HEADERS=true`. A `SecurityHeaders` plug sends a CSP with a per-request nonce for the one inline script; session cookie is `secure` in production.
+- **Why:** no new dependency and no account-enumeration signal; spoofed forwarded headers cannot bypass limits by default. Trade-offs: counters are per node (documented), the CSP allows inline styles because LiveView/DaisyUI need them, and the CSP has not been verified in a real browser yet (a report-only mode exists for that).
+- **Agent's role:** proposed and implemented; user approved proceeding with hardening.
+- **Commits:** to be filled in.
+- **Looking back:** to be filled in.
+
+### D16. Release packaging: Docker release that migrates and imports the taxonomy
+
+- **When:** day 1
+- **Area:** deployment
+- **Context:** the app needs a reproducible production build; the skills taxonomy lives in `skills.json` and must be in the database for the app to work.
+- **Options considered:** hand-written Dockerfile; `mix phx.gen.release --docker`; seeding manually after deploy.
+- **Choice:** the generator's Dockerfile and release scripts, plus `skills.json` copied into the build (it is embedded at compile time) and `SkillpathAi.Release.migrate` now also runs the idempotent taxonomy import.
+- **Why:** standard, reviewed layout; a fresh deploy is usable after the migrate step. Trade-off: the Docker image build itself has not been run in this environment; only the prod compile and the release scripts were checked.
+- **Agent's role:** proposed and implemented.
+- **Commits:** to be filled in.
 - **Looking back:** to be filled in.
 
 ---

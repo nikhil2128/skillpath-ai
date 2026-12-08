@@ -1,0 +1,11 @@
+[
+  verbose: false,
+  private: false,
+  skip: false,
+  router: "lib/skillpath_ai_web/router.ex",
+  exit: "low",
+  format: "txt",
+  # CSP is set by SkillpathAiWeb.SecurityHeaders (per-request nonce), which Sobelow cannot detect.
+  ignore: ["Config.CSP"],
+  ignore_files: []
+]

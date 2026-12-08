@@ -4,6 +4,7 @@ defmodule SkillpathAiWeb.UserLive.Settings do
   on_mount {SkillpathAiWeb.UserAuth, :require_sudo_mode}
 
   alias SkillpathAi.Accounts
+  alias SkillpathAiWeb.AuthRateLimit
 
   @impl true
   def render(assigns) do
@@ -118,14 +119,20 @@ defmodule SkillpathAiWeb.UserLive.Settings do
 
     case Accounts.change_user_email(user, user_params) do
       %{valid?: true} = changeset ->
-        Accounts.deliver_user_update_email_instructions(
-          Ecto.Changeset.apply_action!(changeset, :insert),
-          user.email,
-          &url(~p"/users/settings/confirm-email/#{&1}")
-        )
+        case AuthRateLimit.check(:email_change, user_id: user.id) do
+          :ok ->
+            Accounts.deliver_user_update_email_instructions(
+              Ecto.Changeset.apply_action!(changeset, :insert),
+              user.email,
+              &url(~p"/users/settings/confirm-email/#{&1}")
+            )
 
-        info = "A link to confirm your email change has been sent to the new address."
-        {:noreply, socket |> put_flash(:info, info)}
+            info = "A link to confirm your email change has been sent to the new address."
+            {:noreply, socket |> put_flash(:info, info)}
+
+          {:error, {:rate_limited, _seconds} = limited} ->
+            {:noreply, put_flash(socket, :error, AuthRateLimit.message(limited))}
+        end
 
       changeset ->
         {:noreply, assign(socket, :email_form, to_form(changeset, action: :insert))}

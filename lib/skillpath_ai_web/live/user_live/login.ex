@@ -2,6 +2,7 @@ defmodule SkillpathAiWeb.UserLive.Login do
   use SkillpathAiWeb, :live_view
 
   alias SkillpathAi.Accounts
+  alias SkillpathAiWeb.AuthRateLimit
 
   @impl true
   def render(assigns) do
@@ -112,20 +113,27 @@ defmodule SkillpathAiWeb.UserLive.Login do
   end
 
   def handle_event("submit_magic", %{"user" => %{"email" => email}}, socket) do
-    if user = Accounts.get_user_by_email(email) do
-      Accounts.deliver_login_instructions(
-        user,
-        &url(~p"/users/log-in/#{&1}")
-      )
+    # The limit applies to the attempt, not to whether the account exists.
+    case AuthRateLimit.check(:magic_link, ip: socket.assigns[:client_ip], email: email) do
+      :ok ->
+        if user = Accounts.get_user_by_email(email) do
+          Accounts.deliver_login_instructions(
+            user,
+            &url(~p"/users/log-in/#{&1}")
+          )
+        end
+
+        info =
+          "If your email is in our system, you will receive instructions for logging in shortly."
+
+        {:noreply,
+         socket
+         |> put_flash(:info, info)
+         |> push_navigate(to: ~p"/users/log-in")}
+
+      {:error, {:rate_limited, _seconds} = limited} ->
+        {:noreply, put_flash(socket, :error, AuthRateLimit.message(limited))}
     end
-
-    info =
-      "If your email is in our system, you will receive instructions for logging in shortly."
-
-    {:noreply,
-     socket
-     |> put_flash(:info, info)
-     |> push_navigate(to: ~p"/users/log-in")}
   end
 
   defp local_mail_adapter? do

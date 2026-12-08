@@ -73,6 +73,7 @@ defmodule SkillpathAi.MixProject do
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
       {:stream_data, "~> 1.0", only: [:dev, :test]},
+      {:sobelow, "~> 0.13", only: [:dev, :test], runtime: false},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"}
     ]
@@ -97,7 +98,13 @@ defmodule SkillpathAi.MixProject do
         "esbuild skillpath_ai --minify",
         "phx.digest"
       ],
-      precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
+      precommit: [
+        "compile --warnings-as-errors",
+        "deps.unlock --unused",
+        "format",
+        "test",
+        "sobelow --config"
+      ]
     ]
   end
 end

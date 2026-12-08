@@ -1,7 +1,7 @@
-defmodule SkillpathAi.Assistant.GuardTest do
+defmodule SkillpathAi.GuardTest do
   use ExUnit.Case, async: false
 
-  alias SkillpathAi.Assistant.Guard
+  alias SkillpathAi.Guard
 
   setup do
     Guard.reset()

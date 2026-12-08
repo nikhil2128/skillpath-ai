@@ -1,6 +1,7 @@
-defmodule SkillpathAi.Assistant.Guard do
+defmodule SkillpathAi.Guard do
   @moduledoc """
-  Rate limiting and a circuit breaker for the assistant.
+  Rate limiting and a circuit breaker, shared by the AI assistant and the
+  authentication endpoints.
 
   State lives in a public ETS table owned by this process and is updated with
   atomic counters, so concurrent requests cannot slip past a limit. It is

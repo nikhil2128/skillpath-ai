@@ -50,3 +50,10 @@ config :skillpath_ai, SkillpathAi.Assistant,
   ai_per_minute: 1_000,
   ai_per_day: 10_000,
   ask_per_minute: 1_000
+
+# Generous limits so unrelated tests never trip them; rate-limit tests set their own.
+config :skillpath_ai, SkillpathAiWeb.AuthRateLimit,
+  password_login: [ip: {100_000, 300}, email: {100_000, 300}],
+  magic_link: [ip: {100_000, 600}, email: {100_000, 600}],
+  registration: [ip: {100_000, 3600}, email: {100_000, 3600}],
+  email_change: [user_id: {100_000, 3600}]

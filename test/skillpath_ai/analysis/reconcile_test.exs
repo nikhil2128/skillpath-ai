@@ -73,7 +73,11 @@ defmodule SkillpathAi.Analysis.ReconcileTest do
 
   property "completed progress is never lost" do
     check all(
-            skills <- uniq_list_of(integer(1..12), max_length: 8),
+            picked <- list_of(boolean(), length: 12),
+            skills =
+              Enum.flat_map(Enum.zip(picked, 1..12), fn {keep, id} ->
+                if keep, do: [id], else: []
+              end),
             completed <- list_of(one_of([constant(nil), integer(1..4)]), length: length(skills)),
             keep <- list_of(boolean(), length: length(skills)),
             targets <- list_of(integer(1..4), length: length(skills))

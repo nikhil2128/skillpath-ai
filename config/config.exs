@@ -47,6 +47,16 @@ config :phoenix_live_view,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
+# Rate limits for sensitive authentication actions: policy: [kind: {limit, window_seconds}].
+config :skillpath_ai, SkillpathAiWeb.AuthRateLimit,
+  password_login: [ip: {20, 300}, email: {8, 300}],
+  magic_link: [ip: {10, 600}, email: {3, 600}],
+  registration: [ip: {10, 3600}, email: {3, 3600}],
+  email_change: [user_id: {5, 3600}]
+
+# Only enable behind exactly one trusted reverse proxy (see SkillpathAiWeb.ClientIp).
+config :skillpath_ai, trust_proxy_headers: false
+
 # AI learning assistant. The provider and model are configurable (decision D5).
 # The API key is never set here: see config/runtime.exs (ANTHROPIC_API_KEY).
 config :skillpath_ai, SkillpathAi.Assistant,

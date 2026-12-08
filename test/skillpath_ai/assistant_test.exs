@@ -6,7 +6,8 @@ defmodule SkillpathAi.AssistantTest do
   import SkillpathAi.AccountsFixtures
 
   alias SkillpathAi.Assistant
-  alias SkillpathAi.Assistant.{Conversation, Guard, Message}
+  alias SkillpathAi.Assistant.{Conversation, Message}
+  alias SkillpathAi.Guard
   alias SkillpathAi.{Goals, Skills}
 
   @node 33

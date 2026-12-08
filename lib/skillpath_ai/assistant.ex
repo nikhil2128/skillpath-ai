@@ -15,7 +15,8 @@ defmodule SkillpathAi.Assistant do
   require Logger
 
   alias SkillpathAi.Accounts.Scope
-  alias SkillpathAi.Assistant.{Context, Conversation, Fallback, Guard, Message, Prompt, Response}
+  alias SkillpathAi.Assistant.{Context, Conversation, Fallback, Message, Prompt, Response}
+  alias SkillpathAi.Guard
   alias SkillpathAi.Goals.Goal
   alias SkillpathAi.Repo
 

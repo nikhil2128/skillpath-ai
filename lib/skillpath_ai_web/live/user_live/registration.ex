@@ -2,6 +2,7 @@ defmodule SkillpathAiWeb.UserLive.Registration do
   use SkillpathAiWeb, :live_view
 
   alias SkillpathAi.Accounts
+  alias SkillpathAiWeb.AuthRateLimit
   alias SkillpathAi.Accounts.User
 
   @impl true
@@ -56,21 +57,26 @@ defmodule SkillpathAiWeb.UserLive.Registration do
 
   @impl true
   def handle_event("save", %{"user" => user_params}, socket) do
-    case Accounts.register_user(user_params) do
-      {:ok, user} ->
-        {:ok, _} =
-          Accounts.deliver_login_instructions(
-            user,
-            &url(~p"/users/log-in/#{&1}")
-          )
+    email = if is_map(user_params), do: Map.get(user_params, "email")
 
-        {:noreply,
-         socket
-         |> put_flash(
-           :info,
-           "An email was sent to #{user.email}, please access it to confirm your account."
-         )
-         |> push_navigate(to: ~p"/users/log-in")}
+    with :ok <- AuthRateLimit.check(:registration, ip: socket.assigns[:client_ip], email: email),
+         {:ok, user} <- Accounts.register_user(user_params) do
+      {:ok, _} =
+        Accounts.deliver_login_instructions(
+          user,
+          &url(~p"/users/log-in/#{&1}")
+        )
+
+      {:noreply,
+       socket
+       |> put_flash(
+         :info,
+         "An email was sent to #{user.email}, please access it to confirm your account."
+       )
+       |> push_navigate(to: ~p"/users/log-in")}
+    else
+      {:error, {:rate_limited, _seconds} = limited} ->
+        {:noreply, put_flash(socket, :error, AuthRateLimit.message(limited))}
 
       {:error, %Ecto.Changeset{} = changeset} ->
         {:noreply, assign_form(socket, changeset)}

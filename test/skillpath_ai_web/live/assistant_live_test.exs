@@ -7,7 +7,7 @@ defmodule SkillpathAiWeb.AssistantLiveTest do
   import SkillpathAi.AccountsFixtures
 
   alias SkillpathAi.Assistant
-  alias SkillpathAi.Assistant.Guard
+  alias SkillpathAi.Guard
   alias SkillpathAi.{Goals, Skills}
 
   @node 33

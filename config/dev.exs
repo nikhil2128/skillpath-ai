@@ -1,5 +1,7 @@
 import Config
 
+config :skillpath_ai, SkillpathAiWeb.SecurityHeaders, mode: :off
+
 # Configure your database
 config :skillpath_ai, SkillpathAi.Repo,
   username: System.get_env("PGUSER", "postgres"),

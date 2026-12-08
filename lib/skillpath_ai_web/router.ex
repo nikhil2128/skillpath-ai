@@ -10,6 +10,7 @@ defmodule SkillpathAiWeb.Router do
     plug :put_root_layout, html: {SkillpathAiWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
+    plug SkillpathAiWeb.SecurityHeaders
     plug :fetch_current_scope_for_user
   end
 
@@ -51,7 +52,10 @@ defmodule SkillpathAiWeb.Router do
     pipe_through [:browser, :require_authenticated_user]
 
     live_session :require_authenticated_user,
-      on_mount: [{SkillpathAiWeb.UserAuth, :require_authenticated}] do
+      on_mount: [
+        {SkillpathAiWeb.UserAuth, :require_authenticated},
+        {SkillpathAiWeb.ClientIp, :assign}
+      ] do
       live "/dashboard", DashboardLive, :index
       live "/skills", SkillsLive, :index
       live "/goals", GoalsLive, :index
@@ -70,7 +74,10 @@ defmodule SkillpathAiWeb.Router do
     pipe_through [:browser]
 
     live_session :current_user,
-      on_mount: [{SkillpathAiWeb.UserAuth, :mount_current_scope}] do
+      on_mount: [
+        {SkillpathAiWeb.UserAuth, :mount_current_scope},
+        {SkillpathAiWeb.ClientIp, :assign}
+      ] do
       live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
       live "/users/log-in/:token", UserLive.Confirmation, :new

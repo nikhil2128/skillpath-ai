@@ -20,6 +20,8 @@ if System.get_env("PHX_SERVER") do
   config :skillpath_ai, SkillpathAiWeb.Endpoint, server: true
 end
 
+config :skillpath_ai, trust_proxy_headers: System.get_env("TRUST_PROXY_HEADERS") == "true"
+
 # AI assistant secrets and overrides come from the environment only.
 # Without ANTHROPIC_API_KEY the assistant answers with deterministic fallback guidance.
 if config_env() != :test do
