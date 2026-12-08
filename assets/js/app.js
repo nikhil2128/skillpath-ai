@@ -25,11 +25,62 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/skillpath_ai"
 import topbar from "../vendor/topbar"
 
+// Type-to-filter for a <select>. The server always renders the full option list;
+// this hook narrows what is shown and re-applies the filter after LiveView patches.
+// The currently selected option and the placeholder (empty value) always stay visible.
+const SearchableSelect = {
+  mounted() {
+    this.search = document.getElementById(`${this.el.id}_search`)
+    if (!this.search) return
+    this.capture()
+    this.search.addEventListener("input", () => this.apply())
+    this.search.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return
+      e.preventDefault() // never submit the form from the filter box
+      const match = this.matches().find((o) => o.value !== "")
+      if (match) {
+        this.el.value = match.value
+        this.el.dispatchEvent(new Event("input", {bubbles: true}))
+        this.el.dispatchEvent(new Event("change", {bubbles: true}))
+        this.search.value = ""
+        this.apply()
+      }
+    })
+  },
+  updated() {
+    if (!this.search) return
+    this.capture()
+    this.apply()
+  },
+  capture() {
+    this.all = Array.from(this.el.options).map((o) => ({value: o.value, text: o.text}))
+  },
+  matches() {
+    const query = this.search.value.trim().toLowerCase()
+    return this.all.filter((o) => o.value === "" || o.text.toLowerCase().includes(query))
+  },
+  apply() {
+    const selected = this.el.value
+    const keep = this.matches()
+    if (!keep.some((o) => o.value === selected)) {
+      const current = this.all.find((o) => o.value === selected)
+      if (current) keep.push(current)
+    }
+    const options = keep.map((o) => {
+      const option = new Option(o.text, o.value, false, o.value === selected)
+      return option
+    })
+    this.el.replaceChildren(...options)
+    this.el.value = selected
+    this.search.setAttribute("aria-description", `${keep.filter((o) => o.value !== "").length} matching`)
+  },
+}
+
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks},
+  hooks: {...colocatedHooks, SearchableSelect},
 })
 
 // Show progress bar on live navigation and form submits

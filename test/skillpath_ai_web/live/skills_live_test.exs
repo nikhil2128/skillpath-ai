@@ -24,6 +24,13 @@ defmodule SkillpathAiWeb.SkillsLiveTest do
   describe "when logged in" do
     setup :register_and_log_in_user
 
+    test "the skill dropdown has a filter box wired to the SearchableSelect hook", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/skills")
+
+      assert has_element?(lv, "input#user_skill_skill_id_search[type=search]:not([name])")
+      assert has_element?(lv, "select#user_skill_skill_id[phx-hook=SearchableSelect]")
+    end
+
     test "shows an empty state", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/skills")
       assert has_element?(lv, "#skills-empty")

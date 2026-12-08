@@ -124,6 +124,29 @@ defmodule SkillpathAiWeb.CoreComponents do
   end
 
   @doc """
+  The filter box paired with a select by the `SearchableSelect` hook. It has no
+  `name`, so it is never submitted. `phx-update="ignore"` keeps what the user typed.
+  """
+  attr :select_id, :string, required: true
+  attr :label, :string, default: nil
+
+  def select_search(assigns) do
+    ~H"""
+    <div id={"#{@select_id}_search_wrap"} phx-update="ignore" class="mb-1">
+      <input
+        type="search"
+        id={"#{@select_id}_search"}
+        class="input input-sm w-full"
+        placeholder={"Type to filter#{if @label, do: " " <> String.downcase(@label) <> "s"}…"}
+        aria-label={"Filter #{@label || "options"}"}
+        autocomplete="off"
+        data-search-for={@select_id}
+      />
+    </div>
+    """
+  end
+
+  @doc """
   Renders an input with label and error messages.
 
   A `Phoenix.HTML.FormField` may be passed as argument,
@@ -181,6 +204,11 @@ defmodule SkillpathAiWeb.CoreComponents do
   attr :prompt, :string, default: nil, doc: "the prompt for select inputs"
   attr :options, :list, doc: "the options to pass to Phoenix.HTML.Form.options_for_select/2"
   attr :multiple, :boolean, default: false, doc: "the multiple flag for select inputs"
+
+  attr :searchable, :boolean,
+    default: false,
+    doc: "adds a type-to-filter box above a select (see the SearchableSelect hook)"
+
   attr :class, :any, default: nil, doc: "the input class to use over defaults"
   attr :error_class, :any, default: nil, doc: "the input error class to use over defaults"
 
@@ -243,11 +271,13 @@ defmodule SkillpathAiWeb.CoreComponents do
     <div class="fieldset mb-2">
       <label for={@id}>
         <span :if={@label} class="label mb-1">{@label}</span>
+        <.select_search :if={@searchable} select_id={@id} label={@label} />
         <select
           id={@id}
           name={@name}
           class={[@class || "w-full select", @errors != [] && (@error_class || "select-error")]}
           multiple={@multiple}
+          phx-hook={@searchable && "SearchableSelect"}
           {@rest}
         >
           <option :if={@prompt} value="">{@prompt}</option>

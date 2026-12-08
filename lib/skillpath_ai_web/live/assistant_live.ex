@@ -77,7 +77,13 @@ defmodule SkillpathAiWeb.AssistantLive do
           <form id="focus-form" phx-change="focus" class="flex flex-wrap items-end gap-2">
             <div class="min-w-48 flex-1">
               <label for="focus_skill_id" class="label text-sm">About a specific skill</label>
-              <select id="focus_skill_id" name="skill_id" class="select w-full">
+              <.select_search select_id="focus_skill_id" label="Skill" />
+              <select
+                id="focus_skill_id"
+                name="skill_id"
+                class="select w-full"
+                phx-hook="SearchableSelect"
+              >
                 <option value="">Choose a skill</option>
                 <option
                   :for={{label, id} <- @skill_options}

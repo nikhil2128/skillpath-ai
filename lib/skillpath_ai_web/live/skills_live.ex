@@ -32,6 +32,7 @@ defmodule SkillpathAiWeb.SkillsLive do
                   type="select"
                   label="Skill"
                   prompt="Choose a skill"
+                  searchable
                   options={@skill_options}
                 />
               </div>
