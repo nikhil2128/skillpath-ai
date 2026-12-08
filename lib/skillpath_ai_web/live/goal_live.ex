@@ -25,6 +25,9 @@ defmodule SkillpathAiWeb.GoalLive do
           <span :if={@goal.status == :archived} class="badge badge-ghost ml-2">Archived</span>
         </:subtitle>
         <:actions>
+          <.link navigate={~p"/goals/#{@goal.id}/gap"} class="btn btn-primary btn-sm">
+            Gap analysis
+          </.link>
           <button
             :if={@goal.status == :active}
             type="button"

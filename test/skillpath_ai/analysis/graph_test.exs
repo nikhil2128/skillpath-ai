@@ -104,17 +104,7 @@ defmodule SkillpathAi.Analysis.GraphTest do
     end
   end
 
-  # Random forests: each node's parent is either nil or an earlier node.
-  defp forest do
-    gen all(parents <- list_of(one_of([constant(nil), integer(0..1000)]), max_length: 25)) do
-      parents
-      |> Enum.with_index(1)
-      |> Enum.map(fn {raw, id} ->
-        parent_id = if raw == nil or id == 1, do: nil, else: rem(raw, id - 1) + 1
-        skill(id, "skill-#{rem(id * 7, 5)}-#{id}", parent_id)
-      end)
-    end
-  end
+  defp forest, do: SkillpathAi.GraphGenerators.forest()
 
   describe "properties" do
     property "every skill appears once, after all of its ancestors" do

@@ -56,6 +56,7 @@ defmodule SkillpathAiWeb.Router do
       live "/skills", SkillsLive, :index
       live "/goals", GoalsLive, :index
       live "/goals/:id", GoalLive, :show
+      live "/goals/:id/gap", GapLive, :show
       live "/users/settings", UserLive.Settings, :edit
       live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
     end

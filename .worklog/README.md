@@ -66,7 +66,7 @@ Copy the block below once per decision.
 - **Choice:** custom goals plus a small curated set of common engineering-role templates that reference only `skills.json` ids (enforced by a test). AI-suggested goals are drafts the user must confirm.
 - **Why:** gives a usable start without inventing taxonomy data, and keeps AI from writing data on its own. Trade-off: templates are hand-authored content that needs upkeep.
 - **Agent's role:** inspected the data, found the gap, proposed the options; the decision was made by the user.
-- **Commits:** none yet
+- **Commits:** `df2e40a`
 - **Looking back:** to be filled in.
 
 ### D2. Prerequisite threshold is Beginner (level 1)
@@ -102,7 +102,7 @@ Copy the block below once per decision.
 - **Choice:** several, with a separate roadmap and progress per goal.
 - **Why:** matches how developers plan; the schema is keyed by goal so it costs little. Trade-off: the same skill can appear in several roadmaps, so completion semantics must be handled per goal.
 - **Agent's role:** designed the schema to allow either; user chose.
-- **Commits:** none yet
+- **Commits:** `df2e40a` (schema and screens; per-goal roadmaps and progress come later)
 - **Looking back:** to be filled in.
 
 ### D5. Default AI model is claude-sonnet-5-5, configurable
@@ -138,7 +138,7 @@ Copy the block below once per decision.
 - **Choice:** removed all `DECISIONS.md` references; `.worklog/README.md` keeps its existing template.
 - **Why:** one log avoids drift.
 - **Agent's role:** found the inconsistency; edited README.md and ARCHITECTURE.md as instructed.
-- **Commits:** none yet (working-tree change, uncommitted)
+- **Commits:** `d14832a`
 - **Looking back:** to be filled in.
 
 ### D8. Modular monolith with a pure Analysis engine
@@ -162,7 +162,7 @@ Copy the block below once per decision.
 - **Choice:** use `parent_id` unchanged. The engine handles a general DAG with a cycle check, so an overlay can be added later with approval.
 - **Why:** it is the only authoritative data. Trade-off: some edges are debatable (e.g. Next.js under Node.js) and we do not correct them.
 - **Agent's role:** inspected the data and listed the debatable edges; user approved.
-- **Commits:** none yet
+- **Commits:** `ddca080`
 - **Looking back:** to be filled in.
 
 ### D10. Demonstrated-competence rule for implied prerequisites
