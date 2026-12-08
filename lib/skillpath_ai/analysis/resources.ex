@@ -13,10 +13,10 @@ defmodule SkillpathAi.Analysis.Resources do
   @spec links(String.t()) :: [link()]
   def links(name) when is_binary(name) do
     [
-      %{label: "Search the web", url: "https://duckduckgo.com/?q=" <> q("learn #{name}")},
+      %{label: "Search the web", url: "https://www.google.com/search?q=" <> q("learn #{name}")},
       %{
         label: "Official documentation",
-        url: "https://duckduckgo.com/?q=" <> q("#{name} official documentation")
+        url: "https://www.google.com/search?q=" <> q("#{name} official documentation")
       },
       %{
         label: "Video tutorials",
