@@ -258,5 +258,5 @@ Copy the block below once per decision.
 - **Choice:** replace the adapter with `Providers.OpenAI` (Chat Completions on `Req`, same timeouts, bounded retries and generic errors); key from `OPENAI_API_KEY` at runtime, with a gitignored `.env.local` loader for development; default model `gpt-4o-mini`, overridable by `ASSISTANT_MODEL`. The `Provider` behaviour, prompt, response validation and fallback are unchanged.
 - **Why:** an env key keeps secrets out of the DB and the repo and needs no new encryption machinery. Trade-off: one shared key for the whole app, so usage is limited only by the existing per-user rate limits. Supersedes the model default in D5.
 - **Agent's role:** implemented; the user chose the env-var approach and the model.
-- **Commits:** to be filled in.
+- **Commits:** `c39cb5b`
 - **Looking back:** to be filled in.
